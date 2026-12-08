@@ -24,14 +24,16 @@
         </header>
 
         <main>
+            <!-- Top of the Racing Abroad page. -->
             <section class="page-hero">
-                <img class="page-hero-image" src="../images/image22.jpg" alt="">
+                <img class="page-hero-image" src="../images/image1.jpg" alt="">
                 <p class="small-heading-line">Rider resources</p>
                 <h1 class="page-title">Racing abroad</h1>
                 <p class="page-intro">Start permission and medical repatriation cover for racing outside Ireland.</p>
             </section>
 
 
+            <!-- Start permission contact details. -->
             <section class="section">
                 <header class="section-top">
                     <hgroup>
@@ -46,6 +48,7 @@
                 </ul>
             </section>
 
+            <!-- Price tabs are changed with script.js. -->
             <section class="section news-section">
                 <header class="section-top">
                     <hgroup>
@@ -54,12 +57,12 @@
                     </hgroup>
                     <p class="section-intro">For riders competing on MRA starting permission, or riders competing in the UK on a foreign licence.</p>
                 </header>
-                <menu class="tab-list" role="tablist" aria-label="Cover area">
-                    <li><button class="tab" role="tab" id="tab-uk" aria-controls="panel-uk" aria-selected="true">UK &amp; Ireland</button></li>
-                    <li><button class="tab" role="tab" id="tab-world" aria-controls="panel-world" aria-selected="false" tabindex="-1">Worldwide</button></li>
+                <menu class="tab-list">
+                    <li><button class="tab active" data-tab="panel-uk">UK &amp; Ireland</button></li>
+                    <li><button class="tab" data-tab="panel-world">Worldwide</button></li>
                 </menu>
-                <section class="tab-panel" role="tabpanel" id="panel-uk" aria-labelledby="tab-uk">
-                <table class="price-table">
+                <section class="tab-panel" id="panel-uk">
+                <table class="table">
                     <thead>
                         <tr><th>Cover</th><th>Price</th></tr>
                     </thead>
@@ -71,8 +74,8 @@
                     </tbody>
                 </table>
                 </section>
-                <section class="tab-panel" role="tabpanel" id="panel-world" aria-labelledby="tab-world" hidden>
-                <table class="price-table">
+                <section class="tab-panel" id="panel-world" hidden>
+                <table class="table">
                     <thead>
                         <tr><th>Cover</th><th>Price</th></tr>
                     </thead>
@@ -89,7 +92,14 @@
 
         <footer class="site-footer">
             <a href="../home.html" class="footer-logo"><img src="../images/logo.png" alt="MRA Ireland home"></a>
-            <p class="footer-tagline">The governing body for off-road motorcycle sport in Ulster.</p>
+            <section class="footer-about" aria-label="About and contact">
+                <p class="footer-tagline">The governing body for off-road motorcycle sport in Ulster.</p>
+                <!-- Footer icons use one image file: images/icons-sprite.png -->
+                <ul class="social-links">
+                    <li><a href="https://www.facebook.com/profile.php?id=100057436998508" class="social-icon icon-facebook" target="_blank" rel="noopener"><span class="screen-reader-only">MRA Ireland on Facebook</span></a></li>
+                    <li><a href="mailto:secretary@mraireland.com" class="social-icon icon-email"><span class="screen-reader-only">Email the MRA Secretary</span></a></li>
+                </ul>
+            </section>
             <nav class="footer-links" aria-label="Explore">
                 <h4>Explore</h4>
                 <ul>
@@ -105,7 +115,7 @@
                     <li><a href="../resources/rulebook.html">Rule book</a></li>
                     <li><a href="../resources/policies.html">Policies</a></li>
                     <li><a href="../resources/coaching.html">Coaching</a></li>
-                    <li><a href="">About MRA</a></li>
+                    <li><a href="../about.html">About MRA</a></li>
                 </ul>
             </nav>
             <p class="footer-bottom">

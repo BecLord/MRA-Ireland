@@ -1,185 +1,286 @@
-$(function () {
+$(document).ready(function () {
 
-  //Mobile menu
-  $(".menu-button").on("click", function () {
-    const isOpen = $(".site-header").toggleClass("open").hasClass("open");
-    $(this).attr({
-      "aria-expanded": isOpen,
-      "aria-label": isOpen ? "Close menu" : "Open menu"
-    });
+  // 1. Mobile menu
+  // Open or close the menu on small screens.
+
+  $(".menu-button").click(function () {
+    $(".site-header").toggleClass("open");
   });
 
 
-  //Tabs (Works for any <menu class="tab-list"> on the page)
+  // 2. Tabs
+  // Each tab says which panel it should open.
 
-  function showTab($tab) {
-    const $list = $tab.closest(".tab-list");
+  $(".tab").click(function () {
+    var tabList = $(this).closest(".tab-list");
+    var panelId = $(this).data("tab");
 
-    // un-select every tab in this list and hide its panel
-    $list.find(".tab").each(function () {
-      $(this).attr({ "aria-selected": "false", tabindex: "-1" });
-      $("#" + $(this).attr("aria-controls")).prop("hidden", true);
+    tabList.find(".tab").each(function () {
+      $(this).removeClass("active");
+      $("#" + $(this).data("tab")).hide();
     });
 
-    // select the clicked tab and show its panel
-    $tab.attr("aria-selected", "true").removeAttr("tabindex").trigger("focus");
-    $("#" + $tab.attr("aria-controls")).prop("hidden", false);
+    $(this).addClass("active");
+    $("#" + panelId).show();
+  });
+
+
+  // 3. Show sections as the user scrolls
+  // Hidden sections get the visible class when they enter the screen.
+
+  var revealItems = $(".section-top, .event-list, .news-grid, .steps, .tab-list, .collapsible-list, " +
+                      ".info-panel, .map, .resource-list, .coach-list, .contact-list, .stats, " +
+                      ".championships-text, .call-to-action-title");
+
+  revealItems.addClass("reveal");
+
+  function revealOnScroll() {
+    var bottomOfScreen = $(window).scrollTop() + $(window).height();
+
+    revealItems.each(function () {
+      if ($(this).offset().top < bottomOfScreen - 50) {
+        $(this).addClass("visible");
+      }
+    });
   }
 
-  $(".tab-list").on("click", ".tab", function () {
-    showTab($(this));
-  });
+  $(window).on("scroll resize", revealOnScroll);
+  revealOnScroll(); 
 
-  // Left / right arrow keys move between tabs
-  $(".tab-list").on("keydown", ".tab", function (e) {
-    const $tabs = $(this).closest(".tab-list").find(".tab");
-    let index = $tabs.index(this);
-
-    if (e.key === "ArrowRight") index = (index + 1) % $tabs.length;
-    else if (e.key === "ArrowLeft") index = (index - 1 + $tabs.length) % $tabs.length;
-    else return;
-
-    e.preventDefault();
-    showTab($tabs.eq(index));
-  });
+  function showError(list, what) {
+    list.html('<li class="placeholder">Sorry, the ' + what + ' could not be loaded. ' +
+              'Open the site with VS Code Live Server to see them.</li>');
+  }
 
 
-  //Scroll animation (Sections fade up as they scroll into view)
+  // 4. Events from data/events.json
+  // The home page shows four events and links to the events page.
+  // The events page shows the full list without links.
 
-  const $revealItems = $(".section-top, .event-list, .news-grid, .steps, .tab-list, " +
-                         ".collapsible-list, .info-panel, .map, .resource-list, .coach-list, " +
-                         ".contact-list, .championships-text, .call-to-action-title");
+  var eventList = $(".event-list");
 
-  if ("IntersectionObserver" in window) {
-    $revealItems.addClass("reveal");
+  if (eventList.length > 0) {
+    $.getJSON("data/events.json", function (events) {
+      var limit = eventList.data("limit") || events.length;
+      var link = eventList.data("link");
 
-    const observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          $(entry.target).addClass("visible");
-          observer.unobserve(entry.target);
+      for (var i = 0; i < events.length && i < limit; i++) {
+        var e = events[i];
+
+        var row =
+          '<p class="event-date">' + e.day + ' <small>' + e.month + '</small></p>' +
+          '<p class="event-type">' + e.type + '</p>' +
+          '<hgroup>' +
+            '<h3 class="event-title">' + e.title + '</h3>' +
+            '<p class="event-round">' + e.round + '</p>' +
+          '</hgroup>' +
+          '<p class="event-venue">' + e.venue + '<small>' + e.club + '</small></p>' +
+          '<span class="circle-arrow">&nearr;</span>';
+
+        if (link) {
+          row = '<a href="' + link + '" class="event">' + row + '</a>';
+        } else {
+          row = '<article class="event">' + row + '</article>';
         }
-      });
-    }, { threshold: 0.15 });
 
-    $revealItems.each(function () {
-      observer.observe(this);
+        eventList.append('<li data-type="' + e.type.toLowerCase() + '">' + row + '</li>');
+      }
+    }).fail(function () {
+      showError(eventList, "events");
     });
   }
 
 
-  //Helpers
-  function twoDigits(number) {
-    return String(number).padStart(2, "0");
-  }
+  // 5. Event filter buttons
+  // Show events that match the selected type.
 
-  // Message shown in a list if its JSON file can't be loaded
-  function showLoadError($list, what) {
-    let message = "Sorry, the " + what + " couldn't be loaded.";
-    if (window.location.protocol === "file:") {
-      message += " Open the site through a local server (e.g. VS Code Live Server) to see them.";
-    }
-    $list.append($("<li>").addClass("placeholder").text(message));
-  }
-
-  // How many items a list should show (data-limit="4"), or all of them
-  function limitItems($list, items) {
-    const limit = $list.data("limit");
-    return limit ? items.slice(0, limit) : items;
-  }
-
-
-  //Events (data/events.json)
-
-  function buildEvent(event, index) {
-    const $link = $("<a>").addClass("event").attr("href", "events.html");
-
-    $link.append(
-      $("<p>").addClass("event-date")
-        .text(event.day + " ")
-        .append($("<small>").text(event.month)),
-
-      $("<p>").addClass("event-type").text(event.type),
-
-      $("<hgroup>").append(
-        $("<h3>").addClass("event-title").text(event.title),
-        $("<p>").addClass("event-round").text(event.round)
-      ),
-
-      $("<p>").addClass("event-venue").text(event.venue),
-
-      $("<span>").addClass("circle-arrow").attr("aria-hidden", "true").html("&nearr;"),
-
-      $("<span>").addClass("event-number").text(twoDigits(index + 1))
-    );
-
-    // data-type is used by the filter buttons
-    return $("<li>").attr("data-type", event.type.toLowerCase()).append($link);
-  }
-
-  const $eventList = $(".event-list");
-
-  if ($eventList.length) {
-    $.getJSON("data/events.json")
-      .done(function (events) {
-        $.each(limitItems($eventList, events), function (index, event) {
-          $eventList.append(buildEvent(event, index));
-        });
-      })
-      .fail(function () {
-        showLoadError($eventList, "events");
-      });
-  }
-
-
-  //Event filter buttons
-
-  $(".filter-buttons").on("click", ".filter", function () {
+  $(".filter").click(function () {
     $(".filter").removeClass("active");
     $(this).addClass("active");
 
-    const choice = $(this).text().trim().toLowerCase();
+    var choice = $(this).text().toLowerCase();
 
-    $(".event-list li[data-type]").each(function () {
-      const matches = choice === "all" || $(this).data("type") === choice;
-      $(this).toggle(matches);
+    $(".event-list li").each(function () {
+      if (choice === "all" || $(this).data("type") === choice) {
+        $(this).show();
+      } else {
+        $(this).hide();
+      }
     });
   });
 
 
-  //News (data/news.json)
+  // 6. Clubs from data/clubs.json
+  // Clubs can be searched and filtered.
 
-  function buildStory(story, index) {
-    const $photo = $("<figure>").addClass("news-photo").append(
-      $("<img>").attr({ src: story.image, alt: story.alt }),
-      $("<span>").addClass("news-tag").text(story.tag),
-      $("<span>").addClass("news-number").text(twoDigits(index + 1))
-    );
+  var clubList = $(".club-list");
 
-    const $link = $("<a>").attr("href", story.link).append(
-      $photo,
-      $("<p>").addClass("news-date").text(story.date),
-      $("<h3>").addClass("news-title").text(story.title),
-      $("<span>").addClass("arrow-link")
-        .text("Read story ")
-        .append($("<span>").addClass("arrow").html("&rarr;"))
-    );
+  if (clubList.length > 0) {
+    $.getJSON("data/clubs.json", function (clubs) {
+      var allDisciplines = [];
 
-    return $("<li>").append($("<article>").addClass("news-card").append($link));
+      for (var i = 0; i < clubs.length; i++) {
+        var club = clubs[i];
+        var tags = "";
+
+        // Add a tag and remember this discipline for the dropdown.
+        for (var j = 0; j < club.disciplines.length; j++) {
+          var d = club.disciplines[j];
+          tags += "<li>" + d + "</li>";
+          if (allDisciplines.indexOf(d) === -1) {
+            allDisciplines.push(d);
+          }
+        }
+        if (tags === "") {
+          tags = '<li class="no-tag">Disciplines not listed</li>';
+        }
+
+        clubList.append(
+          '<li class="club" data-name="' + club.name.toLowerCase() + '" ' +
+              'data-disciplines="' + club.disciplines.join(", ").toLowerCase() + '">' +
+            '<h3 class="club-name">' + club.name + '</h3>' +
+            '<ul class="club-tags">' + tags + '</ul>' +
+            '<a href="' + club.link + '" class="arrow-link" target="_blank">Club details <span class="arrow">&nearr;</span></a>' +
+          '</li>'
+        );
+      }
+
+      // Add disciplines to the dropdown in A to Z order.
+      allDisciplines.sort();
+      for (var k = 0; k < allDisciplines.length; k++) {
+        $("#club-discipline").append("<option>" + allDisciplines[k] + "</option>");
+      }
+
+      filterClubs();
+    }).fail(function () {
+      showError(clubList, "clubs");
+    });
   }
 
-  const $newsGrid = $(".news-grid");
+  function filterClubs() {
+    var search = $("#club-search").val().toLowerCase();
+    var discipline = $("#club-discipline").val().toLowerCase();
+    var shown = 0;
 
-  if ($newsGrid.length) {
-    $.getJSON("data/news.json")
-      .done(function (stories) {
-        $.each(limitItems($newsGrid, stories), function (index, story) {
-          $newsGrid.append(buildStory(story, index));
-        });
-      })
-      .fail(function () {
-        showLoadError($newsGrid, "news stories");
+    $(".club").each(function () {
+      var name = $(this).data("name");
+      var disciplines = $(this).data("disciplines");
+
+      var matchesSearch = name.indexOf(search) !== -1 || disciplines.indexOf(search) !== -1;
+      var matchesDiscipline = discipline === "all disciplines" || disciplines.indexOf(discipline) !== -1;
+
+      if (matchesSearch && matchesDiscipline) {
+        $(this).show();
+        shown++;
+      } else {
+        $(this).hide();
+      }
+    });
+
+    if (shown === 0) {
+      $(".club-count").text("No clubs match your search.");
+    } else {
+      if (shown === 1) {
+        $(".club-count").text("Showing 1 club");
+      } else {
+        $(".club-count").text("Showing " + shown + " clubs");
+      }
+    }
+  }
+
+  $("#club-search").on("keyup", filterClubs);
+  $("#club-discipline").on("change", filterClubs);
+  $(".search-bar").on("submit", function (event) {
+    event.preventDefault(); 
+    filterClubs();
+  });
+
+
+  // 7. Championship standings from data/standings.json
+  // Each tab chooses a series.
+  // Each class becomes an expandable table.
+
+  var standingsLists = $(".standings-list");
+
+  if (standingsLists.length > 0) {
+    $.getJSON("data/standings.json", function (standings) {
+
+      standingsLists.each(function () {
+        var list = $(this);
+        var series = standings[list.data("series")];
+
+        if (series.classes.length === 0) {
+          list.replaceWith('<p class="placeholder">Standings coming soon</p>');
+          return;
+        }
+
+        for (var i = 0; i < series.classes.length; i++) {
+          var champClass = series.classes[i];
+          var rows = "";
+
+          for (var j = 0; j < champClass.riders.length; j++) {
+            var r = champClass.riders[j];
+            var pos = (r.position < 10) ? "0" + r.position : r.position;
+            rows += "<tr><td>" + pos + "</td><td>" + r.number + "</td><td>" +
+                    r.rider + "</td><td>" + r.points + "</td></tr>";
+          }
+
+          var open = (i === 0) ? " open" : "";
+
+          list.append(
+            '<li><details class="collapsible"' + open + '>' +
+              '<summary class="collapsible-title">' + champClass.name + '</summary>' +
+              '<table class="table">' +
+                '<thead><tr><th>Pos</th><th>No.</th><th>Rider</th><th>Points</th></tr></thead>' +
+                '<tbody>' + rows + '</tbody>' +
+              '</table>' +
+            '</details></li>'
+          );
+        }
+
+        list.after('<p class="notice">' + series.note + '</p>');
       });
+
+    }).fail(function () {
+      standingsLists.each(function () {
+        showError($(this), "standings");
+      });
+    });
+  }
+
+
+  // 8. News from data/news.json
+  // The home page shows the three newest stories.
+
+  var newsGrid = $(".news-grid");
+
+  if (newsGrid.length > 0) {
+    $.getJSON("data/news.json", function (stories) {
+      var limit = newsGrid.data("limit") || stories.length;
+
+      for (var i = 0; i < stories.length && i < limit; i++) {
+        var s = stories[i];
+        var number = (i + 1 < 10) ? "0" + (i + 1) : (i + 1);
+
+        newsGrid.append(
+          '<li><article class="news-card">' +
+            '<a href="' + s.link + '" target="_blank">' +
+              '<figure class="news-photo">' +
+                '<img src="' + s.image + '" alt="' + s.alt + '">' +
+                '<span class="news-tag">' + s.tag + '</span>' +
+                '<span class="news-number">' + number + '</span>' +
+              '</figure>' +
+              '<p class="news-date">' + s.date + '</p>' +
+              '<h3 class="news-title">' + s.title + '</h3>' +
+              '<p class="news-summary">' + s.summary + '</p>' +
+              '<span class="arrow-link">Read story <span class="arrow">&rarr;</span></span>' +
+            '</a>' +
+          '</article></li>'
+        );
+      }
+    }).fail(function () {
+      showError(newsGrid, "news stories");
+    });
   }
 
 });

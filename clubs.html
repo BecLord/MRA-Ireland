@@ -17,7 +17,7 @@
                 <a href="events.html">Events</a>
                 <a href="championships.html">Championships</a>
                 <a href="competitors.html">Competitors</a>
-                <a href="clubs.html" aria-current="page">Clubs</a>
+                <a aria-current="page">Clubs</a>
                 <a href="news.html">News</a>
             </nav>
             <a href="resources/racelicences.html" class="button-black">Get your licence <span class="arrow">&rarr;</span></a>
@@ -25,7 +25,7 @@
 
         <main>
             <section class="page-hero">
-                <img class="page-hero-image" src="images/image6.jpg" alt="">
+                <img class="page-hero-image top-focused" src="images/image19.jpg" alt="">
                 <p class="small-heading-line">The sport starts local</p>
                 <h1 class="page-title">Find your club</h1>
                 <p class="page-intro">Meet the volunteers, organisers and riders who make off-road motorcycle sport happen.</p>
@@ -41,21 +41,17 @@
                 </header>
                 <form class="search-bar" role="search">
                     <label for="club-search" class="screen-reader-only">Search clubs</label>
-                    <input id="club-search" type="search" placeholder="Search by club, discipline or county">
+                    <input id="club-search" type="search" placeholder="Search by club name or discipline">
                     <label for="club-discipline" class="screen-reader-only">Discipline</label>
                     <select id="club-discipline">
                         <option>All disciplines</option>
-                        <option>Motocross</option>
-                        <option>Trials</option>
-                        <option>Enduro</option>
-                        <option>Quadcross</option>
-                        <option>Sidecarcross</option>
-                        <option>Supermoto</option>
+                        <!-- Other options are added from data/clubs.json. -->
                     </select>
                     <button type="submit" class="button-blue">Search</button>
                 </form>
-                <!-- club list goes here -->
-                <p class="placeholder">Club list coming soon</p>
+                <p class="club-count" aria-live="polite"></p>
+                <!-- Clubs are added from data/clubs.json. -->
+                <ul class="club-list"></ul>
             </section>
 
             <section class="section info-section">
@@ -67,8 +63,8 @@
                     <p class="section-intro">MRA clubs and venues are spread across the province &mdash; there is racing closer to you than you think.</p>
                 </header>
                 <figure class="map">
-                    <iframe src="https://www.google.com/maps?q=Northern+Ireland&amp;z=8&amp;output=embed"
-                            title="Map of Northern Ireland" loading="lazy"
+                    <iframe src="https://www.google.com/maps?q=22+Young+Street%2C+Lisburn%2C+Northern+Ireland%2C+BT27+5EB&amp;z=16&amp;output=embed"
+                            title="Map of 22 Young Street, Lisburn" loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
                 </figure>
             </section>
@@ -80,21 +76,27 @@
                         <h3>Run by people who race</h3>
                     </hgroup>
                     <p>Every MRA club is powered by volunteers. Get involved, support an event or begin your journey as an official.</p>
-                    <a href="" class="arrow-link">Learn about MRA <span class="arrow">&rarr;</span></a>
+                    <a href="about.html" class="arrow-link">Learn about MRA <span class="arrow">&rarr;</span></a>
                 </aside>
             </section>
         </main>
 
         <footer class="site-footer">
             <a href="home.html" class="footer-logo"><img src="images/logo.png" alt="MRA Ireland home"></a>
-            <p class="footer-tagline">The governing body for off-road motorcycle sport in Ulster.</p>
+            <section class="footer-about" aria-label="About and contact">
+                <p class="footer-tagline">The governing body for off-road motorcycle sport in Ulster.</p>
+                <ul class="social-links">
+                    <li><a href="https://www.facebook.com/profile.php?id=100057436998508" class="social-icon icon-facebook" target="_blank" rel="noopener"><span class="screen-reader-only">MRA Ireland on Facebook</span></a></li>
+                    <li><a href="mailto:secretary@mraireland.com" class="social-icon icon-email"><span class="screen-reader-only">Email the MRA Secretary</span></a></li>
+                </ul>
+            </section>
             <nav class="footer-links" aria-label="Explore">
                 <h4>Explore</h4>
                 <ul>
                     <li><a href="events.html">Events</a></li>
                     <li><a href="championships.html">Championships</a></li>
                     <li><a href="competitors.html">Competitors</a></li>
-                    <li><a href="clubs.html">Clubs</a></li>
+                    <li><a aria-current="page">Clubs</a></li>
                 </ul>
             </nav>
             <nav class="footer-links" aria-label="Resources">
@@ -103,7 +105,7 @@
                     <li><a href="resources/rulebook.html">Rule book</a></li>
                     <li><a href="resources/policies.html">Policies</a></li>
                     <li><a href="resources/coaching.html">Coaching</a></li>
-                    <li><a href="">About MRA</a></li>
+                    <li><a href="about.html">About MRA</a></li>
                 </ul>
             </nav>
             <p class="footer-bottom">

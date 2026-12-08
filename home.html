@@ -9,7 +9,7 @@
     </head>
     <body>
         <header class="site-header">
-            <a href="home.html" class="logo"><img src="images/logo.png" alt="MRA Ireland home"></a>
+            <a aria-current="page" class="logo"><img src="images/logo.png" alt="MRA Ireland home"></a>
             <button class="menu-button" aria-label="Open menu" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
@@ -25,7 +25,7 @@
 
         <main>
             <section class="hero">
-                <img class="hero-image" src="images/image1.jpg" alt="Motocross rider cornering on a dirt track">
+                <img class="hero-image" src="images/image5.jpg" alt="">
                 <p class="small-heading-line">The home of off-road motorcycle sport in Ulster</p>
                 <h1 class="hero-title">Built for<br>the <span class="highlight">race.</span></h1>
                 <p class="hero-text">Governing motocross, quadcross, sidecarcross, enduro, supermoto and trials across Ulster.</p>
@@ -33,11 +33,6 @@
                     <a href="events.html" class="button-blue">Find your next event <span class="arrow">&rarr;</span></a>
                     <a href="competitors.html" class="button-plain">Start competing <span class="arrow">&nearr;</span></a>
                 </p>
-                <ul class="hero-details">
-                    <li>Est. 1960</li>
-                    <li>Scroll to explore &darr;</li>
-                    <li>54.5973&deg; N&nbsp;&nbsp;5.9301&deg; W</li>
-                </ul>
             </section>
 
             <section class="ticker" aria-label="Disciplines">
@@ -65,14 +60,13 @@
                     </hgroup>
                     <a href="events.html" class="button-outline">Full calendar <span class="arrow">&rarr;</span></a>
                 </header>
-                <!-- events are loaded from data/events.json by script.js -->
-                <ul class="event-list" data-limit="4"></ul>
+                <!-- Events are added from data/events.json. -->
+                <ul class="event-list" data-limit="4" data-link="events.html"></ul>
             </section>
 
             <section class="championships">
                 <figure class="championships-photo">
                     <img src="images/image2.jpg" alt="Young rider on a muddy motocross bike">
-                    <figcaption class="photo-caption">MRA Ireland &mdash; Championship racing</figcaption>
                 </figure>
                 <article class="championships-text">
                     <p class="small-heading">Championships</p>
@@ -99,28 +93,24 @@
                 <ol class="steps">
                     <li class="step">
                         <span class="step-number">01</span>
-                        <span class="step-icon" aria-hidden="true"><span></span><span></span><span></span></span>
                         <h3 class="step-title">Get licensed</h3>
                         <p class="step-text">Apply for or renew your MRA competition licence.</p>
                         <a href="resources/racelicences.html" class="arrow-link">Race licences <span class="arrow">&rarr;</span></a>
                     </li>
                     <li class="step">
                         <span class="step-number">02</span>
-                        <span class="step-icon" aria-hidden="true"><span></span><span></span><span></span></span>
                         <h3 class="step-title">Know the rules</h3>
                         <p class="step-text">Read the current regulations and guidelines for your discipline.</p>
                         <a href="resources/rulebook.html" class="arrow-link">MRA rule book <span class="arrow">&rarr;</span></a>
                     </li>
                     <li class="step">
                         <span class="step-number">03</span>
-                        <span class="step-icon" aria-hidden="true"><span></span><span></span><span></span></span>
                         <h3 class="step-title">Find a club</h3>
                         <p class="step-text">Connect with your local MRA club and get involved with the racing community.</p>
                         <a href="clubs.html" class="arrow-link">Explore clubs <span class="arrow">&rarr;</span></a>
                     </li>
                     <li class="step">
                         <span class="step-number">04</span>
-                        <span class="step-icon" aria-hidden="true"><span></span><span></span><span></span></span>
                         <h3 class="step-title">Go racing</h3>
                         <p class="step-text">Browse upcoming events and enter your next meeting.</p>
                         <a href="events.html" class="arrow-link">Event calendar <span class="arrow">&rarr;</span></a>
@@ -136,7 +126,7 @@
                     </hgroup>
                     <a href="news.html" class="button-outline">All news <span class="arrow">&rarr;</span></a>
                 </header>
-                <!-- stories are loaded from data/news.json by script.js -->
+                <!-- News is added from data/news.json. -->
                 <ul class="news-grid" data-limit="3"></ul>
             </section>
 
@@ -148,8 +138,15 @@
         </main>
 
         <footer class="site-footer">
-            <a href="home.html" class="footer-logo"><img src="images/logo.png" alt="MRA Ireland home"></a>
-            <p class="footer-tagline">The governing body for off-road motorcycle sport in Ulster.</p>
+            <a aria-current="page" class="footer-logo"><img src="images/logo.png" alt="MRA Ireland home"></a>
+            <section class="footer-about" aria-label="About and contact">
+                <p class="footer-tagline">The governing body for off-road motorcycle sport in Ulster.</p>
+                <!-- Footer icons use one image file: images/icons-sprite.png -->
+                <ul class="social-links">
+                    <li><a href="https://www.facebook.com/profile.php?id=100057436998508" class="social-icon icon-facebook" target="_blank" rel="noopener"><span class="screen-reader-only">MRA Ireland on Facebook</span></a></li>
+                    <li><a href="mailto:secretary@mraireland.com" class="social-icon icon-email"><span class="screen-reader-only">Email the MRA Secretary</span></a></li>
+                </ul>
+            </section>
             <nav class="footer-links" aria-label="Explore">
                 <h4>Explore</h4>
                 <ul>
@@ -165,7 +162,7 @@
                     <li><a href="resources/rulebook.html">Rule book</a></li>
                     <li><a href="resources/policies.html">Policies</a></li>
                     <li><a href="resources/coaching.html">Coaching</a></li>
-                    <li><a href="">About MRA</a></li>
+                    <li><a href="about.html">About MRA</a></li>
                 </ul>
             </nav>
             <p class="footer-bottom">

@@ -1,0 +1,649 @@
+{
+  "adult": {
+    "note": "2026 season, top 10 after round 6 (final).",
+    "source": "https://www.mraireland.com/ulster-solo-adult-championship",
+    "classes": [
+      {
+        "name": "Expert MX1",
+        "riders": [
+          {
+            "position": 1,
+            "number": "41",
+            "rider": "Nathan Green",
+            "points": 418
+          },
+          {
+            "position": 2,
+            "number": "945",
+            "rider": "Niall Cregan",
+            "points": 388
+          },
+          {
+            "position": 3,
+            "number": "35",
+            "rider": "Jordan McCaw",
+            "points": 348
+          },
+          {
+            "position": 4,
+            "number": "130",
+            "rider": "Rhys Graham",
+            "points": 224
+          },
+          {
+            "position": 5,
+            "number": "232",
+            "rider": "Alex Henderson",
+            "points": 164
+          },
+          {
+            "position": 6,
+            "number": "65",
+            "rider": "James Mackrell",
+            "points": 117
+          },
+          {
+            "position": 7,
+            "number": "19",
+            "rider": "David Russell",
+            "points": 74
+          },
+          {
+            "position": 8,
+            "number": "925",
+            "rider": "Lennox Dickinson",
+            "points": 65
+          },
+          {
+            "position": 9,
+            "number": "272",
+            "rider": "Neville Bradshaw",
+            "points": 57
+          },
+          {
+            "position": 10,
+            "number": "44",
+            "rider": "Jay Sherry",
+            "points": 44
+          }
+        ]
+      },
+      {
+        "name": "Expert MX2",
+        "riders": [
+          {
+            "position": 1,
+            "number": "91",
+            "rider": "Ryan Adair",
+            "points": 399
+          },
+          {
+            "position": 2,
+            "number": "122",
+            "rider": "Nathan Donnelly",
+            "points": 303
+          },
+          {
+            "position": 3,
+            "number": "121",
+            "rider": "Ross Mackin",
+            "points": 276
+          },
+          {
+            "position": 4,
+            "number": "171",
+            "rider": "Aaron McGregor",
+            "points": 224
+          },
+          {
+            "position": 5,
+            "number": "96",
+            "rider": "David Anderson",
+            "points": 187
+          },
+          {
+            "position": 6,
+            "number": "337",
+            "rider": "Glenn McCormick",
+            "points": 150
+          },
+          {
+            "position": 7,
+            "number": "121",
+            "rider": "Lewis Spratt",
+            "points": 135
+          },
+          {
+            "position": 8,
+            "number": "95",
+            "rider": "Adam Donnelly",
+            "points": 109
+          },
+          {
+            "position": 9,
+            "number": "522",
+            "rider": "Darren Grills",
+            "points": 100
+          },
+          {
+            "position": 10,
+            "number": "71",
+            "rider": "Jack Meara",
+            "points": 72
+          }
+        ]
+      },
+      {
+        "name": "Semi-Expert MX1",
+        "riders": [
+          {
+            "position": 1,
+            "number": "383",
+            "rider": "Cameron Mackin",
+            "points": 373
+          },
+          {
+            "position": 2,
+            "number": "171",
+            "rider": "Luke Stockdale",
+            "points": 320
+          },
+          {
+            "position": 3,
+            "number": "154",
+            "rider": "Richard Cleary",
+            "points": 266
+          },
+          {
+            "position": 4,
+            "number": "741",
+            "rider": "Andrew Boyd",
+            "points": 245
+          },
+          {
+            "position": 5,
+            "number": "112",
+            "rider": "Kyle Hamilton",
+            "points": 229
+          },
+          {
+            "position": 6,
+            "number": "265",
+            "rider": "Seamus Young",
+            "points": 202
+          },
+          {
+            "position": 7,
+            "number": "560",
+            "rider": "Alex Jellie",
+            "points": 140
+          },
+          {
+            "position": 8,
+            "number": "82",
+            "rider": "Ryan Heaney",
+            "points": 135
+          },
+          {
+            "position": 9,
+            "number": "191",
+            "rider": "Martin Arkinson",
+            "points": 131
+          },
+          {
+            "position": 10,
+            "number": "21",
+            "rider": "Nicolas Camilo",
+            "points": 130
+          }
+        ]
+      },
+      {
+        "name": "Semi-Expert MX2",
+        "riders": [
+          {
+            "position": 1,
+            "number": "64",
+            "rider": "Noah Annett",
+            "points": 320
+          },
+          {
+            "position": 2,
+            "number": "78",
+            "rider": "Tom Bishop",
+            "points": 204
+          },
+          {
+            "position": 3,
+            "number": "56",
+            "rider": "Ollie Holland",
+            "points": 197
+          },
+          {
+            "position": 4,
+            "number": "163",
+            "rider": "Jacob Dickson",
+            "points": 184
+          },
+          {
+            "position": 5,
+            "number": "10",
+            "rider": "Alfie Herron",
+            "points": 150
+          },
+          {
+            "position": 6,
+            "number": "99",
+            "rider": "Ben Egerton",
+            "points": 120
+          },
+          {
+            "position": 7,
+            "number": "93",
+            "rider": "Corey McAteer",
+            "points": 106
+          },
+          {
+            "position": 8,
+            "number": "191",
+            "rider": "Luke Simpson",
+            "points": 86
+          },
+          {
+            "position": 9,
+            "number": "656",
+            "rider": "Jake Beattie",
+            "points": 68
+          },
+          {
+            "position": 10,
+            "number": "78",
+            "rider": "Ryan Jackson",
+            "points": 62
+          }
+        ]
+      },
+      {
+        "name": "Clubman MX1",
+        "riders": [
+          {
+            "position": 1,
+            "number": "333",
+            "rider": "Andrew Keys",
+            "points": 397
+          },
+          {
+            "position": 2,
+            "number": "100",
+            "rider": "Stuart Tweedie",
+            "points": 396
+          },
+          {
+            "position": 3,
+            "number": "800",
+            "rider": "Ben Johnston",
+            "points": 239
+          },
+          {
+            "position": 4,
+            "number": "29",
+            "rider": "Anthony Lyle",
+            "points": 222
+          },
+          {
+            "position": 5,
+            "number": "321",
+            "rider": "James Milligan",
+            "points": 192
+          },
+          {
+            "position": 6,
+            "number": "331",
+            "rider": "Jordan McMullan",
+            "points": 180
+          },
+          {
+            "position": 7,
+            "number": "255",
+            "rider": "Nathan Graham",
+            "points": 172
+          },
+          {
+            "position": 8,
+            "number": "619",
+            "rider": "Graeme Jellie",
+            "points": 164
+          },
+          {
+            "position": 9,
+            "number": "430",
+            "rider": "Graham Caldwell",
+            "points": 157
+          },
+          {
+            "position": 10,
+            "number": "224",
+            "rider": "Chris Lappin",
+            "points": 147
+          }
+        ]
+      },
+      {
+        "name": "Clubman MX2",
+        "riders": [
+          {
+            "position": 1,
+            "number": "422",
+            "rider": "Jack Grills",
+            "points": 353
+          },
+          {
+            "position": 2,
+            "number": "244",
+            "rider": "Ned McFarlane",
+            "points": 338
+          },
+          {
+            "position": 3,
+            "number": "93",
+            "rider": "Paul Gray",
+            "points": 331
+          },
+          {
+            "position": 4,
+            "number": "394",
+            "rider": "Colin Davidson",
+            "points": 304
+          },
+          {
+            "position": 5,
+            "number": "25",
+            "rider": "Bradlee Walker",
+            "points": 263
+          },
+          {
+            "position": 6,
+            "number": "472",
+            "rider": "Davy Moore",
+            "points": 247
+          },
+          {
+            "position": 7,
+            "number": "258",
+            "rider": "Jonathan Culbertson",
+            "points": 189
+          },
+          {
+            "position": 8,
+            "number": "195",
+            "rider": "Neil Kirk",
+            "points": 185
+          },
+          {
+            "position": 9,
+            "number": "12",
+            "rider": "Ethan Brown",
+            "points": 134
+          },
+          {
+            "position": 10,
+            "number": "23",
+            "rider": "Andrew Kelly",
+            "points": 129
+          }
+        ]
+      }
+    ]
+  },
+  "quad": {
+    "note": "2026 season, top 10 after round 6 (final). Youth quad classes not shown.",
+    "source": "https://www.mraireland.com/ulster-quad-and-sidecar-championship",
+    "classes": [
+      {
+        "name": "Premier Quad",
+        "riders": [
+          {
+            "position": 1,
+            "number": "175",
+            "rider": "Emma Wray",
+            "points": 409
+          },
+          {
+            "position": 2,
+            "number": "111",
+            "rider": "David Cowan",
+            "points": 333
+          },
+          {
+            "position": 3,
+            "number": "198",
+            "rider": "Travis Toye",
+            "points": 310
+          },
+          {
+            "position": 4,
+            "number": "3",
+            "rider": "Sean Goss",
+            "points": 262
+          },
+          {
+            "position": 5,
+            "number": "19",
+            "rider": "Aaron Haslett",
+            "points": 227
+          },
+          {
+            "position": 6,
+            "number": "20",
+            "rider": "Kyle Murphy",
+            "points": 218
+          },
+          {
+            "position": 6,
+            "number": "43",
+            "rider": "Tomas McNulty",
+            "points": 218
+          },
+          {
+            "position": 8,
+            "number": "44",
+            "rider": "Charlie Williamson",
+            "points": 197
+          },
+          {
+            "position": 9,
+            "number": "35",
+            "rider": "Paul Edgar",
+            "points": 193
+          },
+          {
+            "position": 10,
+            "number": "239",
+            "rider": "Mitchell Adams",
+            "points": 186
+          }
+        ]
+      },
+      {
+        "name": "Semi-Expert Quad",
+        "riders": [
+          {
+            "position": 1,
+            "number": "43",
+            "rider": "Tomas McNulty",
+            "points": 383
+          },
+          {
+            "position": 2,
+            "number": "44",
+            "rider": "Charlie Williamson",
+            "points": 344
+          },
+          {
+            "position": 3,
+            "number": "239",
+            "rider": "Mitchell Adams",
+            "points": 325
+          },
+          {
+            "position": 4,
+            "number": "21",
+            "rider": "Mark Mulholland",
+            "points": 151
+          },
+          {
+            "position": 5,
+            "number": "7",
+            "rider": "Shane Hunter",
+            "points": 108
+          },
+          {
+            "position": 6,
+            "number": "414",
+            "rider": "Jack Young",
+            "points": 99
+          },
+          {
+            "position": 7,
+            "number": "988",
+            "rider": "Stephen Kelly",
+            "points": 69
+          },
+          {
+            "position": 8,
+            "number": "555",
+            "rider": "Kyle Orr",
+            "points": 68
+          },
+          {
+            "position": 9,
+            "number": "11",
+            "rider": "Stephen Toye",
+            "points": 55
+          },
+          {
+            "position": 10,
+            "number": "15",
+            "rider": "Dean Young",
+            "points": 50
+          }
+        ]
+      },
+      {
+        "name": "Clubman Quads",
+        "riders": [
+          {
+            "position": 1,
+            "number": "24",
+            "rider": "Corey Kelly",
+            "points": 394
+          },
+          {
+            "position": 2,
+            "number": "23",
+            "rider": "Joshua Canning",
+            "points": 308
+          },
+          {
+            "position": 3,
+            "number": "240",
+            "rider": "Daniel Murphy",
+            "points": 281
+          },
+          {
+            "position": 4,
+            "number": "11",
+            "rider": "Freddie Williamson",
+            "points": 261
+          },
+          {
+            "position": 5,
+            "number": "448",
+            "rider": "Padraig McNulty",
+            "points": 260
+          },
+          {
+            "position": 6,
+            "number": "4",
+            "rider": "Adam Wilson",
+            "points": 147
+          },
+          {
+            "position": 7,
+            "number": "18",
+            "rider": "Niall Bloomfield",
+            "points": 145
+          },
+          {
+            "position": 8,
+            "number": "64",
+            "rider": "Damian Bloomfield",
+            "points": 138
+          },
+          {
+            "position": 9,
+            "number": "13",
+            "rider": "Pat Whelan",
+            "points": 101
+          },
+          {
+            "position": 10,
+            "number": "710",
+            "rider": "Martin McVey",
+            "points": 92
+          }
+        ]
+      },
+      {
+        "name": "Sidecars",
+        "riders": [
+          {
+            "position": 1,
+            "number": "36",
+            "rider": "Cameron Addis / Kyi Addis",
+            "points": 337
+          },
+          {
+            "position": 2,
+            "number": "23",
+            "rider": "Leslie McCarthy / Steven Wright",
+            "points": 266
+          },
+          {
+            "position": 3,
+            "number": "112",
+            "rider": "Jonathan Wilson / Andrew Rowan",
+            "points": 214
+          },
+          {
+            "position": 4,
+            "number": "19",
+            "rider": "Gary Moulds / Paul Horton",
+            "points": 150
+          },
+          {
+            "position": 5,
+            "number": "281",
+            "rider": "Andrew McKibbin / Nigel McKibbin",
+            "points": 116
+          },
+          {
+            "position": 6,
+            "number": "14",
+            "rider": "Neil Campbell / Ross Graham",
+            "points": 22
+          }
+        ]
+      }
+    ]
+  },
+  "youth": {
+    "classes": []
+  },
+  "trials": {
+    "classes": []
+  },
+  "irish": {
+    "classes": []
+  }
+}

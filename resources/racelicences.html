@@ -20,18 +20,20 @@
                 <a href="../clubs.html">Clubs</a>
                 <a href="../news.html">News</a>
             </nav>
-            <a href="../resources/racelicences.html" class="button-black">Get your licence <span class="arrow">&rarr;</span></a>
+            <a aria-current="page" class="button-black">Get your licence <span class="arrow">&rarr;</span></a>
         </header>
 
         <main>
+            <!-- Top of the Race Licences page. -->
             <section class="page-hero">
-                <img class="page-hero-image" src="../images/image17.jpg" alt="">
+                <img class="page-hero-image top-focused" src="../images/image17.jpg" alt="">
                 <p class="small-heading-line">Rider resources</p>
                 <h1 class="page-title">Race licences</h1>
                 <p class="page-intro">Annual competition licence fees are set each year at the MRA AGM.</p>
             </section>
 
 
+            <!-- Annual licence prices. -->
             <section class="section">
                 <header class="section-top">
                     <hgroup>
@@ -40,7 +42,7 @@
                     </hgroup>
                     <p class="section-intro">Application forms are available from all affiliated clubs. You must be a member of an affiliated club to apply for an annual licence.</p>
                 </header>
-                <table class="price-table">
+                <table class="table">
                     <thead>
                         <tr><th>Licence</th><th>Fee</th></tr>
                     </thead>
@@ -53,6 +55,7 @@
                 </table>
             </section>
 
+            <!-- One-event licence prices and eligibility. -->
             <section class="section news-section">
                 <header class="section-top">
                     <hgroup>
@@ -61,7 +64,7 @@
                     </hgroup>
                     <p class="section-intro">If an annual licence isn't for you, one event licences are available at all MRA events. They are not redeemable against an annual licence.</p>
                 </header>
-                <table class="price-table">
+                <table class="table">
                     <thead>
                         <tr><th>Licence</th><th>Fee</th></tr>
                     </thead>
@@ -76,7 +79,14 @@
 
         <footer class="site-footer">
             <a href="../home.html" class="footer-logo"><img src="../images/logo.png" alt="MRA Ireland home"></a>
-            <p class="footer-tagline">The governing body for off-road motorcycle sport in Ulster.</p>
+            <section class="footer-about" aria-label="About and contact">
+                <p class="footer-tagline">The governing body for off-road motorcycle sport in Ulster.</p>
+                <!-- Footer icons use one image file: images/icons-sprite.png -->
+                <ul class="social-links">
+                    <li><a href="https://www.facebook.com/profile.php?id=100057436998508" class="social-icon icon-facebook" target="_blank" rel="noopener"><span class="screen-reader-only">MRA Ireland on Facebook</span></a></li>
+                    <li><a href="mailto:secretary@mraireland.com" class="social-icon icon-email"><span class="screen-reader-only">Email the MRA Secretary</span></a></li>
+                </ul>
+            </section>
             <nav class="footer-links" aria-label="Explore">
                 <h4>Explore</h4>
                 <ul>
@@ -92,7 +102,7 @@
                     <li><a href="../resources/rulebook.html">Rule book</a></li>
                     <li><a href="../resources/policies.html">Policies</a></li>
                     <li><a href="../resources/coaching.html">Coaching</a></li>
-                    <li><a href="">About MRA</a></li>
+                    <li><a href="../about.html">About MRA</a></li>
                 </ul>
             </nav>
             <p class="footer-bottom">
