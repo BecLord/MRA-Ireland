@@ -3,50 +3,116 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>MRA Ireland</title>
-        <link rel="icon" type="image/x-icon" href="images/logo.jpg">
+        <title>Clubs | MRA Ireland</title>
+        <link rel="icon" type="image/jpeg" href="images/logo.jpg">
         <link rel="stylesheet" href="styles.css">
     </head>
     <body>
-        <ul class="navbar">
-            <li><img src="images/logo.jpg" alt="Logo" a href="home.html"></li>
-            <li><a href="events.html">Events</a></li>
-            <li><a href="championships.html">Championships</a></li>
-            <li><a href="competitors.html">Competitors</a></li>
-            <li><a href="clubs.html">Clubs</a></li>
-            <li><a href="news.html">News</a></li>
-            <li><a href="licence.html">Get your Licence</a></li>
-        </ul>
-        <p>The sport starts local</p>
-        <h1>Find your club</h1>
-        <p>Meet the volunteers, organisers and riders who make off-road motorcycle sport happen.</p>
-        <img src="" alt="">
-        <br>
-        <p>Affiliated Clubs</p>
-        <h2>Your local racing community</h2>
-        <p>MRA clubs organise events, develop riders and keep the sprot moving.</p>
-        <p>Seach by club, discipline or country</p>
-        <br>
-        <p>list clubs</p>
-        <br>
-        <p>Good to Know</p>
-        <h3>Run By People Who Race</h3>
-        <p>Every MRA club is powered by volunteers. Get involved, support an event or begin your jounry as an official.</p>
-        <a href="">Learn about MRA</a>
-    </body>
+        <header class="site-header">
+            <a href="home.html" class="logo"><img src="images/logo.jpg" alt="MRA Ireland home"></a>
+            <button class="menu-button" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="main-nav" aria-label="Main">
+                <a href="events.html">Events</a>
+                <a href="championships.html">Championships</a>
+                <a href="competitors.html">Competitors</a>
+                <a href="clubs.html" aria-current="page">Clubs</a>
+                <a href="news.html">News</a>
+            </nav>
+            <a href="resources/racelicences.html" class="button-blue">Get your licence <span class="arrow">&rarr;</span></a>
+        </header>
 
-    <footer>
-        <img src="images/logo.jpg" alt="Logo">
-        <p>The Governing Body for off-road mototcycle sport in Ulster.</p>
-        <p>Explore </p>
-        <li><a href="">Events</a></li>
-        <li><a href="">Championships</a></li>
-        <li><a href="">Competitors</a></li>
-        
-        <p>Resources</p>
-        <li><a href="">Rule Book</a></li>
-        <li><a href="">Policies</a></li>
-        <li><a href="">Coaching</a></li>
-        <li><a href="">About MRA</a></li>
-    </footer>
+        <main>
+            <section class="page-hero">
+                <!-- add a photo here: <img class="page-hero-image" src="images/..." alt="..."> -->
+                <p class="small-heading-line">The sport starts local</p>
+                <h1 class="page-title">Find your club</h1>
+                <p class="page-intro">Meet the volunteers, organisers and riders who make off-road motorcycle sport happen.</p>
+            </section>
+
+            <section class="section">
+                <header class="section-top">
+                    <hgroup>
+                        <p class="small-heading">Affiliated clubs</p>
+                        <h2 class="section-title">Your local<br>racing community</h2>
+                    </hgroup>
+                    <p class="section-intro">MRA clubs organise events, develop riders and keep the sport moving.</p>
+                </header>
+                <form class="search-bar" role="search">
+                    <label for="club-search" class="screen-reader-only">Search clubs</label>
+                    <input id="club-search" type="search" placeholder="Search by club, discipline or county">
+                    <label for="club-discipline" class="screen-reader-only">Discipline</label>
+                    <select id="club-discipline">
+                        <option>All disciplines</option>
+                        <option>Motocross</option>
+                        <option>Trials</option>
+                        <option>Enduro</option>
+                        <option>Quadcross</option>
+                        <option>Sidecarcross</option>
+                        <option>Supermoto</option>
+                    </select>
+                    <button type="submit" class="button-blue">Search</button>
+                </form>
+                <!-- club list goes here -->
+                <p class="placeholder">Club list coming soon</p>
+            </section>
+
+            <section class="section info-section">
+                <header class="section-top">
+                    <hgroup>
+                        <p class="small-heading">Where we race</p>
+                        <h2 class="section-title">Across Ulster</h2>
+                    </hgroup>
+                    <p class="section-intro">MRA clubs and venues are spread across the province &mdash; there is racing closer to you than you think.</p>
+                </header>
+                <figure class="map">
+                    <iframe src="https://www.google.com/maps?q=Northern+Ireland&amp;z=8&amp;output=embed"
+                            title="Map of Northern Ireland" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                </figure>
+            </section>
+
+            <section class="section info-section">
+                <aside class="info-panel">
+                    <hgroup>
+                        <p class="small-heading">Good to know</p>
+                        <h3>Run by people who race</h3>
+                    </hgroup>
+                    <p>Every MRA club is powered by volunteers. Get involved, support an event or begin your journey as an official.</p>
+                    <a href="" class="arrow-link">Learn about MRA <span class="arrow">&rarr;</span></a>
+                </aside>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <a href="home.html" class="footer-logo"><img src="images/logo.jpg" alt="MRA Ireland home"></a>
+            <p class="footer-tagline">The governing body for off-road motorcycle sport in Ulster.</p>
+            <nav class="footer-links" aria-label="Explore">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="championships.html">Championships</a></li>
+                    <li><a href="competitors.html">Competitors</a></li>
+                    <li><a href="clubs.html">Clubs</a></li>
+                </ul>
+            </nav>
+            <nav class="footer-links" aria-label="Resources">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="resources/rulebook.html">Rule book</a></li>
+                    <li><a href="resources/policies.html">Policies</a></li>
+                    <li><a href="resources/coaching.html">Coaching</a></li>
+                    <li><a href="">About MRA</a></li>
+                </ul>
+            </nav>
+            <p class="footer-bottom">
+                <span>&copy; 2026 Motorcycle Racing Association (Ireland) Ltd</span>
+                <span>Est. 1960</span>
+            </p>
+        </footer>
+
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="script.js"></script>
+    </body>
 </html>
