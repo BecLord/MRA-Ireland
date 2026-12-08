@@ -1,8 +1,9 @@
 /* MRA Ireland main stylesheet */
+/* Load Bootstrap before this stylesheet. */
 
 @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap");
 
-/* ---------- 1. Colours, fonts and sizes ---------- */
+/* 1. Colours, fonts and sizes */
 :root {
   /* Brand */
   --mra-blue: #0b4ea2;          /* main colour */
@@ -31,7 +32,7 @@
   --header-height: 76px;
 }
 
-/* ---------- 2. Base ---------- */
+/* 2. Base */
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -115,7 +116,7 @@ h1, h2, h3, h4 {
   text-transform: uppercase;
 }
 
-/* ---------- 3. Buttons and links ---------- */
+/* 3. Buttons and links */
 .button-blue,
 .button-black,
 .button-outline,
@@ -161,7 +162,7 @@ button:hover .arrow { transform: translateX(4px); }
 }
 .arrow-link:hover { color: var(--mra-blue); }
 
-/* ---------- 4. Header and navigation ---------- */
+/* 4. Header and navigation */
 .site-header {
   position: sticky;
   top: 0;
@@ -225,7 +226,7 @@ button:hover .arrow { transform: translateX(4px); }
   background: var(--white);
 }
 
-/* ---------- 5. Home hero ---------- */
+/* 5. Home hero */
 .hero {
   position: relative;
   min-height: calc(100vh - var(--header-height));
@@ -283,7 +284,7 @@ button:hover .arrow { transform: translateX(4px); }
 }
 
 
-/* ---------- 6. Scrolling disciplines strip ---------- */
+/* 6. Scrolling disciplines strip */
 .ticker {
   overflow: hidden;
   background: var(--mra-blue);
@@ -312,7 +313,7 @@ button:hover .arrow { transform: translateX(4px); }
   to   { transform: translateX(-50%); }
 }
 
-/* ---------- 7. Section heading row ---------- */
+/* 7. Section heading row */
 .section-top {
   display: flex;
   flex-wrap: wrap;
@@ -326,7 +327,7 @@ button:hover .arrow { transform: translateX(4px); }
   color: var(--text-muted);
 }
 
-/* ---------- 8. Event list ---------- */
+/* 8. Event list */
 .event-list { border-top: 2px solid var(--ink); }
 
 .event {
@@ -380,7 +381,7 @@ a.event:hover .circle-arrow {
   color: var(--white);
 }
 
-/* ---------- 9. Championships (photo + list) ---------- */
+/* 9. Championships */
 .championships {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -438,7 +439,7 @@ a.event:hover .circle-arrow {
 .championship-list a:hover { color: var(--mra-blue-light); }
 .championship-list a:hover .number { color: var(--mra-blue); }
 
-/* ---------- 10. Four steps (home) ---------- */
+/* 10. Four steps */
 .steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -460,7 +461,7 @@ a.event:hover .circle-arrow {
 .step-text { font-size: .85rem; color: var(--text-muted); margin-bottom: 2rem; flex: 1; }
 .step .arrow-link { justify-content: space-between; }
 
-/* ---------- 11. News ---------- */
+/* 11. News */
 .news-section { background: var(--cream-dark); }
 
 .news-grid {
@@ -478,7 +479,7 @@ a.event:hover .circle-arrow {
 .news-photo img {
   width: 100%; height: 100%;
   object-fit: cover;
-  transition: transform .6s ease;
+  transition: transform .6s ease, filter .6s ease;
 }
 .news-card:hover .news-photo img { transform: scale(1.05); }
 
@@ -518,7 +519,7 @@ a.event:hover .circle-arrow {
   overflow: hidden;
 }
 
-/* ---------- 12. Blue call-to-action band ---------- */
+/* 12. Call to action */
 .call-to-action {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -543,7 +544,7 @@ a.event:hover .circle-arrow {
 }
 .call-to-action-title .highlight { color: var(--ink); }
 
-/* ---------- 13. Footer ---------- */
+/* 13. Footer */
 .site-footer {
   display: grid;
   grid-template-columns: 1.2fr 1.6fr 1fr 1fr;
@@ -608,7 +609,7 @@ a.event:hover .circle-arrow {
   color: rgba(255,255,255,.45);
 }
 
-/* ---------- 14. Inner pages ---------- */
+/* 14. Inner pages */
 
 /* Page hero */
 .page-hero {
@@ -673,8 +674,8 @@ a.event:hover .circle-arrow {
   margin-top: 1rem;
 }
 
-/* Box for content still to come */
-.placeholder {
+/* Empty state box */
+.empty-state {
   display: grid;
   place-items: center;
   min-height: 220px;
@@ -685,7 +686,7 @@ a.event:hover .circle-arrow {
   text-transform: uppercase;
 }
 
-.news-grid .placeholder { grid-column: 1 / -1; }
+.news-grid .empty-state { grid-column: 1 / -1; }
 
 /* About page numbers */
 .stats {
@@ -774,8 +775,10 @@ a.event:hover .circle-arrow {
   color: var(--white);
 }
 
-/* Tables use the .table style */
+/* Tables */
 .table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--text);
   width: 100%;
   border-collapse: collapse;
   border-top: 2px solid var(--ink);
@@ -848,9 +851,11 @@ a.event:hover .circle-arrow {
 .search-bar select:focus { border-color: var(--mra-blue); outline: none; }
 
 
-/* ---------- 15. Tabs ---------- */
+/* 15. Tabs */
+/* Tabs */
 .tab-list {
   display: flex;
+  flex-wrap: nowrap;
   gap: .5rem;
   overflow-x: auto;
   border-bottom: 2px solid var(--ink);
@@ -871,20 +876,21 @@ a.event:hover .circle-arrow {
   transition: color .2s ease, border-color .2s ease, background .2s ease;
 }
 .tab:hover { color: var(--ink); background: var(--paper); }
+.tab:focus-visible { outline: 2px solid var(--mra-blue); box-shadow: none; }
 .tab.active {
   color: var(--mra-blue);
   border-bottom-color: var(--mra-blue);
 }
 .tab-panel { margin-bottom: 2.5rem; animation: fade-up .4s ease; }
 .tab-panel > .table:first-child { border-top: 0; }
-.tab-panel .placeholder { margin-bottom: 2rem; }
+.tab-panel .empty-state { margin-bottom: 2rem; }
 .standings-list { margin-bottom: 1rem; }
 .standings-list .table { border-top: 0; margin-bottom: 1.5rem; }
 .tab-panel .notice { margin: 0 0 1.5rem; }
 .tab-panel-title { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: .75rem; }
 .tab-panel-text { max-width: 60ch; color: var(--text-muted); margin-bottom: 2rem; }
 
-/* ---------- 16. Collapsible sections ---------- */
+/* 16. Collapsible sections */
 .collapsible-list { border-top: 2px solid var(--ink); margin-bottom: 2.5rem; }
 .collapsible { border-bottom: 1px solid var(--line); }
 
@@ -934,23 +940,21 @@ a.event:hover .circle-arrow {
 .content-text a,
 .section-intro a { color: var(--mra-blue); text-decoration: underline; }
 
-/* ---------- 17. Responsive map ---------- */
+/* 17. Responsive map */
+/* Responsive map */
 .map {
   border: 2px solid var(--ink);
   background: var(--cream-dark);
 }
 .map iframe {
   display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
   border: 0;
   filter: grayscale(.6) contrast(1.05);   /* Uses a quieter map colour */
   transition: filter .4s ease;
 }
 .map:hover iframe { filter: none; }
 
-/* ---------- 18. Resource page content ---------- */
+/* 18. Resource page content */
 .content-text {
   max-width: 65ch;
   font-size: 1.05rem;
@@ -1005,7 +1009,7 @@ a.event:hover .circle-arrow {
   color: var(--mra-blue);
 }
 
-/* ---------- 19. Animations and filters ---------- */
+/* 19. Animations and filters */
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -1027,7 +1031,7 @@ a.event:hover .circle-arrow {
 .news-card:hover .news-photo img { filter: saturate(1.15) contrast(1.05); }
 .hero-image { filter: contrast(1.1) brightness(.9); }
 
-/* ---------- 20. Accessibility ---------- */
+/* 20. Accessibility */
 :focus-visible {
   outline: 2px solid var(--mra-blue);
   outline-offset: 3px;
@@ -1038,14 +1042,7 @@ a.event:hover .circle-arrow {
 .championships :focus-visible,
 .site-header :focus-visible { outline-color: var(--white); }
 
-/* Hidden visually but still read by screen readers */
-.screen-reader-only {
-  position: absolute !important;
-  width: 1px; height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
+/* Hidden text for screen readers */
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -1056,7 +1053,7 @@ a.event:hover .circle-arrow {
   .reveal { opacity: 1; transform: none; }
 }
 
-/* ---------- 21. Screen sizes ---------- */
+/* 21. Screen sizes */
 /* Styles for desktop, tablet and phone screens */
 
 /* Tablet styles */

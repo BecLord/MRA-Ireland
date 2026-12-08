@@ -11,7 +11,7 @@ The project was created as part of a Client-Side Web Development module and has 
 - Event and news content loaded from local JSON files
 - Searchable and filterable club directory
 - Championship standings presented in expandable tables
-- Accessible mobile navigation, tab controls and `<details>` panels
+- Accessible mobile navigation, Bootstrap tab controls and `<details>` panels
 - Reduced-motion support and screen-reader-only labels
 
 ## Project structure
@@ -34,7 +34,8 @@ The project was created as part of a Client-Side Web Development module and has 
 ## Technologies
 
 - HTML5
-- CSS3, including custom properties and media queries
+- Bootstrap 5.3 (loaded from the jsDelivr CDN) for the tabbed views, responsive map, responsive images, tables and screen-reader text
+- CSS3, including custom properties, media queries, animations, filters and a CSS sprite
 - JavaScript with jQuery 3.7.1
 - JSON for editable website content
 
@@ -77,9 +78,10 @@ Standings are grouped by championship key: `adult`, `quad`, `youth`, `trials` an
 ## Maintenance notes
 
 - Shared navigation and footer markup is duplicated across HTML files; update matching sections together.
+- Every page loads Bootstrap's CSS before `styles.css` (so site styles win) and `bootstrap.bundle.min.js` before `script.js`.
 - Root pages link to `styles.css` and `script.js`. Pages inside `resources/` use `../styles.css` and `../script.js`.
 - Keep HTML image paths and JSON image paths relative to the project root.
-- `script.js` is expected to run after jQuery and uses page elements with classes such as `.event-list`, `.club-list`, `.news-grid` and `.standings-list`.
+- `script.js` is expected to run after jQuery and Bootstrap and uses page elements with classes such as `.event-list`, `.club-list`, `.news-grid` and `.standings-list`.
 - Comments in HTML, CSS and JavaScript mark major sections, dynamic content areas and data-driven behaviour.
 
 ## Browser support

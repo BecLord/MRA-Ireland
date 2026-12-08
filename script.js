@@ -9,20 +9,7 @@ $(document).ready(function () {
 
 
   // 2. Tabs
-  // Each tab says which panel it should open.
-
-  $(".tab").click(function () {
-    var tabList = $(this).closest(".tab-list");
-    var panelId = $(this).data("tab");
-
-    tabList.find(".tab").each(function () {
-      $(this).removeClass("active");
-      $("#" + $(this).data("tab")).hide();
-    });
-
-    $(this).addClass("active");
-    $("#" + panelId).show();
-  });
+  // Bootstrap switches the tab panels.
 
 
   // 3. Show sections as the user scrolls
@@ -48,7 +35,7 @@ $(document).ready(function () {
   revealOnScroll(); 
 
   function showError(list, what) {
-    list.html('<li class="placeholder">Sorry, the ' + what + ' could not be loaded. ' +
+    list.html('<li class="empty-state">Sorry, the ' + what + ' could not be loaded. ' +
               'Open the site with VS Code Live Server to see them.</li>');
   }
 
@@ -99,14 +86,24 @@ $(document).ready(function () {
     $(this).addClass("active");
 
     var choice = $(this).text().toLowerCase();
+    var shown = 0;
+
+    // Remove the "no events" message from the last filter.
+    $(".event-list .empty-state").remove();
 
     $(".event-list li").each(function () {
       if (choice === "all" || $(this).data("type") === choice) {
         $(this).show();
+        shown++;
       } else {
         $(this).hide();
       }
     });
+
+    // Show a message when no events match the filter.
+    if (shown === 0) {
+      $(".event-list").append('<li class="empty-state">No ' + choice + ' events are scheduled yet.</li>');
+    }
   });
 
 
@@ -140,7 +137,7 @@ $(document).ready(function () {
               'data-disciplines="' + club.disciplines.join(", ").toLowerCase() + '">' +
             '<h3 class="club-name">' + club.name + '</h3>' +
             '<ul class="club-tags">' + tags + '</ul>' +
-            '<a href="' + club.link + '" class="arrow-link" target="_blank">Club details <span class="arrow">&nearr;</span></a>' +
+            '<a href="' + club.link + '" class="arrow-link" target="_blank" rel="noopener">Club details <span class="arrow">&nearr;</span></a>' +
           '</li>'
         );
       }
@@ -210,7 +207,7 @@ $(document).ready(function () {
         var series = standings[list.data("series")];
 
         if (series.classes.length === 0) {
-          list.replaceWith('<p class="placeholder">Standings coming soon</p>');
+          list.replaceWith('<p class="empty-state">Standings coming soon</p>');
           return;
         }
 
@@ -266,7 +263,7 @@ $(document).ready(function () {
           '<li><article class="news-card">' +
             '<a href="' + s.link + '" target="_blank">' +
               '<figure class="news-photo">' +
-                '<img src="' + s.image + '" alt="' + s.alt + '">' +
+                '<img class="img-fluid" src="' + s.image + '" alt="' + s.alt + '">' +
                 '<span class="news-tag">' + s.tag + '</span>' +
                 '<span class="news-number">' + number + '</span>' +
               '</figure>' +

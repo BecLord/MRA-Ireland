@@ -5,11 +5,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Clubs | MRA Ireland</title>
         <link rel="icon" type="image/png" href="images/logo.png">
+        <!-- Load Bootstrap before the site styles. -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
         <link rel="stylesheet" href="styles.css">
     </head>
     <body>
         <header class="site-header">
-            <a href="home.html" class="logo"><img src="images/logo.png" alt="MRA Ireland home"></a>
+            <a href="home.html" class="logo"><img class="img-fluid" src="images/logo.png" alt="MRA Ireland home"></a>
             <button class="menu-button" aria-label="Open menu" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
@@ -25,7 +27,7 @@
 
         <main>
             <section class="page-hero">
-                <img class="page-hero-image top-focused" src="images/image19.jpg" alt="">
+                <img class="img-fluid page-hero-image top-focused" src="images/image19.jpg" alt="">
                 <p class="small-heading-line">The sport starts local</p>
                 <h1 class="page-title">Find your club</h1>
                 <p class="page-intro">Meet the volunteers, organisers and riders who make off-road motorcycle sport happen.</p>
@@ -40,9 +42,9 @@
                     <p class="section-intro">MRA clubs organise events, develop riders and keep the sport moving.</p>
                 </header>
                 <form class="search-bar" role="search">
-                    <label for="club-search" class="screen-reader-only">Search clubs</label>
+                    <label for="club-search" class="visually-hidden">Search clubs</label>
                     <input id="club-search" type="search" placeholder="Search by club name or discipline">
-                    <label for="club-discipline" class="screen-reader-only">Discipline</label>
+                    <label for="club-discipline" class="visually-hidden">Discipline</label>
                     <select id="club-discipline">
                         <option>All disciplines</option>
                         <!-- Other options are added from data/clubs.json. -->
@@ -62,7 +64,7 @@
                     </hgroup>
                     <p class="section-intro">MRA clubs and venues are spread across the province &mdash; there is racing closer to you than you think.</p>
                 </header>
-                <figure class="map">
+                <figure class="map ratio ratio-16x9">
                     <iframe src="https://www.google.com/maps?q=22+Young+Street%2C+Lisburn%2C+Northern+Ireland%2C+BT27+5EB&amp;z=16&amp;output=embed"
                             title="Map of 22 Young Street, Lisburn" loading="lazy"
                             referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
@@ -82,12 +84,12 @@
         </main>
 
         <footer class="site-footer">
-            <a href="home.html" class="footer-logo"><img src="images/logo.png" alt="MRA Ireland home"></a>
+            <a href="home.html" class="footer-logo"><img class="img-fluid" src="images/logo.png" alt="MRA Ireland home"></a>
             <section class="footer-about" aria-label="About and contact">
                 <p class="footer-tagline">The governing body for off-road motorcycle sport in Ulster.</p>
                 <ul class="social-links">
-                    <li><a href="https://www.facebook.com/profile.php?id=100057436998508" class="social-icon icon-facebook" target="_blank" rel="noopener"><span class="screen-reader-only">MRA Ireland on Facebook</span></a></li>
-                    <li><a href="mailto:secretary@mraireland.com" class="social-icon icon-email"><span class="screen-reader-only">Email the MRA Secretary</span></a></li>
+                    <li><a href="https://www.facebook.com/profile.php?id=100057436998508" class="social-icon icon-facebook" target="_blank" rel="noopener"><span class="visually-hidden">MRA Ireland on Facebook</span></a></li>
+                    <li><a href="mailto:secretary@mraireland.com" class="social-icon icon-email"><span class="visually-hidden">Email the MRA Secretary</span></a></li>
                 </ul>
             </section>
             <nav class="footer-links" aria-label="Explore">
@@ -115,6 +117,7 @@
         </footer>
 
         <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
         <script src="script.js"></script>
     </body>
 </html>
