@@ -2,7 +2,25 @@
 
 A responsive, static website for the Motorcycle Racing Association (Ireland) Ltd. It presents MRA's disciplines, race calendar, championships, clubs, competitor guidance and paddock news.
 
-The project was created as part of a Client-Side Web Development module and has no build step or package dependencies.
+This project was created in my third year, first semester, for my Client-Side Web Development module.
+
+## Assignment context
+
+The brief asked for a redesign of an existing public website using Bootstrap and advanced CSS. The original public website used for this project was [mraireland.com](https://www.mraireland.com/).
+
+The redesigned site includes:
+
+- A shared navigation bar across the website
+- A tabbed championship and coverage view
+- Collapsible FAQs, grading, steps and standings sections
+- Responsive images
+- A responsive embedded Google Map
+- CSS animations and scroll reveal effects
+- Event and club filters
+- Bootstrap and custom CSS styling
+- JavaScript, jQuery and JSON/Ajax content loading
+- A CSS social icon sprite
+
 
 ## Features
 
